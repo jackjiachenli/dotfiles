@@ -1,0 +1,17 @@
+add_newline = true
+format = "$character$directory"
+right_format = "$git_branch"
+
+[character]
+success_symbol = "[→](bold green)"
+error_symbol = "[→](bold red)"
+
+[directory]
+style = "bold blue"
+format = "[$path]($style) "
+truncate_to_repo = true
+
+[git_branch]
+symbol = " "
+style = "bold blue"
+format = "[$symbol$branch]($style)"

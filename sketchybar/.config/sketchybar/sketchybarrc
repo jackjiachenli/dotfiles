@@ -1,0 +1,143 @@
+#!/bin/bash
+
+source "$CONFIG_DIR/colors.sh"
+PLUGINS="$CONFIG_DIR/plugins"
+
+# bar
+bar=(
+  height=32
+  color="$TRANSPARENT"
+  padding_left=8
+  padding_right=11
+)
+
+sketchybar --bar "${bar[@]}"
+
+# defaults
+default=(
+  icon.font="SF Pro:Bold:14.0"
+  icon.color="$WHITE"
+  icon.align=center
+  label.font="SF Mono:Bold:13.0"
+  label.color="$WHITE"
+  label.drawing=off
+)
+
+sketchybar --default "${default[@]}"
+
+# apple
+apple=(
+  icon=􀣺
+  icon.font="SF Pro:Bold:16.0"
+  icon.width=34
+  click_script="$PLUGINS/menu.sh apple"
+)
+
+left=(
+  --add item apple left
+  --set apple "${apple[@]}"
+)
+
+# workspaces
+left+=(
+  --add event aerospace_workspace_change
+  --add event aerospace_focus_change
+)
+
+for i in {1..9}; do
+  workspace=(
+    icon="$i"
+    icon.font="SF Mono:Bold:13.0"
+    icon.width=21
+    click_script="aerospace workspace $i"
+  )
+  left+=(
+    --add item "workspace.$i" left
+    --set "workspace.$i" "${workspace[@]}"
+  )
+done
+
+workspaces=(
+  drawing=off
+  updates=on
+  script="$PLUGINS/workspaces.sh"
+)
+
+left+=(
+  --add item workspaces left
+  --set workspaces "${workspaces[@]}"
+  --subscribe workspaces aerospace_workspace_change aerospace_focus_change space_windows_change system_woke
+)
+
+sketchybar "${left[@]}"
+
+# clock
+clock=(
+  icon.drawing=off
+  label.drawing=on
+  label.font="SF Pro:Semibold:13.0"
+  label.font.features="tnum"
+  label.padding_left=5
+  label.padding_right=6
+  update_freq=15
+  script="$PLUGINS/clock.sh"
+  click_script="$PLUGINS/menu.sh clock"
+)
+
+# status
+control=(
+  icon=􀜊
+  icon.width=42
+  click_script="$PLUGINS/menu.sh controlcenter"
+)
+
+search=(
+  icon=􀊫
+  icon.width=28
+  click_script="$PLUGINS/menu.sh spotlight"
+)
+
+battery=(
+  icon.width=46
+  update_freq=120
+  script="$PLUGINS/battery.sh"
+  click_script="$PLUGINS/menu.sh battery"
+)
+
+wifi=(
+  icon.width=32
+  script="$PLUGINS/wifi.sh"
+  click_script="$PLUGINS/menu.sh wifi"
+)
+
+volume=(
+  icon.width=42
+  script="$PLUGINS/volume.sh"
+)
+
+chevron=(
+  icon=􀯶
+  icon.width=18
+  click_script="$PLUGINS/chevron.sh"
+)
+
+sketchybar --add item clock right \
+           --set clock "${clock[@]}" \
+           --subscribe clock system_woke \
+           --add item control right \
+           --set control "${control[@]}" \
+           --add item search right \
+           --set search "${search[@]}" \
+           --add item battery right \
+           --set battery "${battery[@]}" \
+           --subscribe battery power_source_change system_woke \
+           --add item wifi right \
+           --set wifi "${wifi[@]}" \
+           --subscribe wifi wifi_change system_woke \
+           --add item volume right \
+           --set volume "${volume[@]}" \
+           --subscribe volume volume_change mouse.clicked \
+           --add item chevron right \
+           --set chevron "${chevron[@]}"
+
+sketchybar --update

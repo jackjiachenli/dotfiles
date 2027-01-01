@@ -1,0 +1,15 @@
+# macos
+.DS_Store
+
+# backups and logs
+*.bak
+*.log
+
+# zsh
+.zsh_history
+.zsh_sessions/
+.zcompdump*
+*.zwc
+
+# tmux
+tmux/.config/tmux/plugins/

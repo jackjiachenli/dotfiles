@@ -1,0 +1,25 @@
+{
+  "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/cat.txt",
+    "color": { "1": "38;2;174;174;209" },
+    "padding": { "top": 1, "left": 1, "right": 4 }
+  },
+  "display": {
+    "separator": " ",
+    "color": {
+      "title": "38;2;205;205;205",
+      "keys": "38;2;135;135;135",
+      "output": "38;2;205;205;205"
+    },
+    "key": { "width": 8 }
+  },
+  "modules": [
+    "title",
+    { "type": "os", "key": "os" },
+    { "type": "host", "key": "host" },
+    { "type": "kernel", "key": "kernel" },
+    { "type": "uptime", "key": "uptime" },
+    { "type": "memory", "key": "memory", "format": "{used} / {total}" }
+  ]
+}
